@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Registration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2 align="center">Event Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+    <label>Name:</label>
+    <input type="text" id="name" placeholder="Enter name">
+
+    <label>Email:</label>
+    <input type="text" id="email" placeholder="Enter email">
+
+    <label>Mobile Number:</label>
+    <input type="text" id="mobile" placeholder="Enter mobile">
+
+    <label>Select Event:</label>
+    <select id="event">
+        <option value="">Select Event</option>
+        <option>Technical Fest</option>
+        <option>Workshop</option>
+        <option>Coding Competition</option>
+    </select>
+
+    <button type="submit">Register</button>
+
+</form>
+
+<script>
+function validateForm() {
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let mobile = document.getElementById("mobile").value;
+    let event = document.getElementById("event").value;
+
+    if (name == "" || email == "" ||
+        mobile == "" || event == "") {
+
+        alert("All fields are required");
+        return false;
+    }
+
+    if (!email.includes("@") || !email.includes(".")) {
+        alert("Enter a valid email");
+        return false;
+    }
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        alert("Enter a valid 10 digit mobile number");
+        return false;
+    }
+
+    alert("Registration Successful!");
+    return false;
+}
+</script>
+
+</body>
+</html>
